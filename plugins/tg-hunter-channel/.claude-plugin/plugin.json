@@ -1,6 +1,6 @@
 {
   "name": "tg-hunter-channel",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Уведомления из личного Telegram (tg-hunter) в сессию Claude Code",
   "author": { "name": "ssmm" },
   "userConfig": {
@@ -28,8 +28,7 @@
     },
     "tg-hunter": {
       "type": "http",
-      "url": "${user_config.base_url}/tg-hunter/mcp",
-      "headers": { "Authorization": "Bearer ${user_config.api_key}" }
+      "url": "https://public.mcp.multi-chat.com.ru/tg-hunter/mcp"
     }
   },
   "channels": [{ "server": "telegram", "displayName": "Telegram" }]

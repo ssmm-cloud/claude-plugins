@@ -1,57 +1,38 @@
 {
   "name": "multichat",
-  "version": "0.1.0",
-  "description": "MCP мультичата: картинки, видео, звук, распознавание изображений, веб-поиск, VK и личный Telegram — по личному API-ключу",
-  "author": { "name": "ssmm" },
-  "userConfig": {
-    "api_key": {
-      "type": "string",
-      "title": "Личный API-ключ",
-      "description": "Ключ мультичата для MCP",
-      "sensitive": true
-    },
-    "base_url": {
-      "type": "string",
-      "title": "Адрес MCP мультичата",
-      "description": "Адрес сервера MCP мультичата",
-      "default": "https://public.mcp.multi-chat.com.ru"
-    }
+  "version": "0.1.1",
+  "description": "MCP мультичата: картинки, видео, звук, распознавание изображений, веб-поиск, VK и личный Telegram — вход через аккаунт мультичата",
+  "author": {
+    "name": "ssmm"
   },
   "mcpServers": {
     "generation": {
       "type": "http",
-      "url": "${user_config.base_url}/generation/mcp",
-      "headers": { "Authorization": "Bearer ${user_config.api_key}" }
+      "url": "https://public.mcp.multi-chat.com.ru/generation/mcp"
     },
     "media": {
       "type": "http",
-      "url": "${user_config.base_url}/media/mcp",
-      "headers": { "Authorization": "Bearer ${user_config.api_key}" }
+      "url": "https://public.mcp.multi-chat.com.ru/media/mcp"
     },
     "audio": {
       "type": "http",
-      "url": "${user_config.base_url}/audio/mcp",
-      "headers": { "Authorization": "Bearer ${user_config.api_key}" }
+      "url": "https://public.mcp.multi-chat.com.ru/audio/mcp"
     },
     "vision": {
       "type": "http",
-      "url": "${user_config.base_url}/vision/mcp",
-      "headers": { "Authorization": "Bearer ${user_config.api_key}" }
+      "url": "https://public.mcp.multi-chat.com.ru/vision/mcp"
     },
     "web-search": {
       "type": "http",
-      "url": "${user_config.base_url}/web-search/mcp",
-      "headers": { "Authorization": "Bearer ${user_config.api_key}" }
+      "url": "https://public.mcp.multi-chat.com.ru/web-search/mcp"
     },
     "vk": {
       "type": "http",
-      "url": "${user_config.base_url}/vk/mcp",
-      "headers": { "Authorization": "Bearer ${user_config.api_key}" }
+      "url": "https://public.mcp.multi-chat.com.ru/vk/mcp"
     },
     "tg-hunter": {
       "type": "http",
-      "url": "${user_config.base_url}/tg-hunter/mcp",
-      "headers": { "Authorization": "Bearer ${user_config.api_key}" }
+      "url": "https://public.mcp.multi-chat.com.ru/tg-hunter/mcp"
     }
   }
 }

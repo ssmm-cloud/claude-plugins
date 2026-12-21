@@ -90,8 +90,8 @@ npm run typecheck
 npm run build     # → plugins/tg-hunter-channel/dist/server.js (коммитится: плагин ставится без сборки)
 ```
 
-Если удалённый MCP `tg-hunter` отвечает 401, хотя ключ верный (секретное значение `api_key` могло не
-подставиться в заголовок http-сервера), подключите его вручную:
+Удалённый MCP `tg-hunter` входит через аккаунт мультичата (OAuth: `/mcp` → Authenticate в терминале,
+«+» → Continue в Desktop); `api_key` нужен только серверу канала. Подключить `tg-hunter` по ключу вместо входа:
 
 ```
 claude mcp add --transport http tg-hunter https://public.mcp.multi-chat.com.ru/tg-hunter/mcp --header "Authorization: Bearer <ключ>"

@@ -12,7 +12,7 @@ Claude Code берёт git-доступ, который уже настроен 
 сохранённый логин для HTTPS. Пароль он не спросит — без доступа `add` упадёт.
 
 ```
-claude plugin marketplace add git@gitlab.com:SSMM_AI/claude-plugins.git
+claude plugin marketplace add git@gitlab.com:SSMM_AI/vk-boss-core/claude-plugins.git
 claude plugin install tg-hunter-channel@ssmm
 ```
 
@@ -25,7 +25,7 @@ claude plugin install tg-hunter-channel@ssmm
 ```json
 {
   "extraKnownMarketplaces": {
-    "ssmm": { "source": { "source": "git", "url": "git@gitlab.com:SSMM_AI/claude-plugins.git", "ref": "main" } }
+    "ssmm": { "source": { "source": "git", "url": "git@gitlab.com:SSMM_AI/vk-boss-core/claude-plugins.git", "ref": "main" } }
   },
   "enabledPlugins": { "tg-hunter-channel@ssmm": true }
 }

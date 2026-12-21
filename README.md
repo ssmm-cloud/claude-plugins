@@ -5,6 +5,7 @@
 | Плагин | Что делает |
 |---|---|
 | [`tg-hunter-channel`](plugins/tg-hunter-channel/README.md) | Канал: новые сообщения из личного Telegram (tg-hunter) приходят в сессию, плюс MCP `tg-hunter` |
+| [`multichat`](plugins/multichat/README.md) | Удалённые MCP мультичата по личному ключу: generation, media, audio, vision, web-search, vk, tg-hunter |
 
 ## Подключить у себя
 

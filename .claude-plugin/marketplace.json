@@ -7,6 +7,11 @@
       "name": "tg-hunter-channel",
       "source": "./plugins/tg-hunter-channel",
       "description": "Уведомления из личного Telegram (tg-hunter) в сессию Claude Code"
+    },
+    {
+      "name": "multichat",
+      "source": "./plugins/multichat",
+      "description": "MCP мультичата по личному API-ключу: картинки, видео, звук, vision, веб-поиск, VK, Telegram"
     }
   ]
 }

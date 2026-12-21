@@ -18,6 +18,17 @@ claude plugin install tg-hunter-channel@ssmm
 
 Обновить: `claude plugin marketplace update ssmm`.
 
+### Claude Desktop
+
+Окно «Add marketplace» в Desktop принимает только `owner/repo` с GitHub или `https://`-адрес и забирает
+репозиторий не вашим git, поэтому приватный GitLab ему недоступен. Для него есть публичное зеркало на GitHub:
+
+```
+Slowmoney/claude-plugins
+```
+
+Основной репозиторий — GitLab; зеркало обновляется пушем `git push github main`.
+
 ## Раздать команде через проект
 
 В `.claude/settings.json` репозитория, где плагин нужен:

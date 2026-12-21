@@ -1,0 +1,12 @@
+{
+  "name": "ssmm",
+  "owner": { "name": "ssmm" },
+  "metadata": { "description": "Плагины ssmm для Claude Code" },
+  "plugins": [
+    {
+      "name": "tg-hunter-channel",
+      "source": "./plugins/tg-hunter-channel",
+      "description": "Уведомления из личного Telegram (tg-hunter) в сессию Claude Code"
+    }
+  ]
+}

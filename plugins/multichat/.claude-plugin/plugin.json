@@ -1,0 +1,38 @@
+{
+  "name": "multichat",
+  "version": "0.1.1",
+  "description": "MCP мультичата: картинки, видео, звук, распознавание изображений, веб-поиск, VK и личный Telegram — вход через аккаунт мультичата",
+  "author": {
+    "name": "ssmm"
+  },
+  "mcpServers": {
+    "generation": {
+      "type": "http",
+      "url": "https://public.mcp.multi-chat.com.ru/generation/mcp"
+    },
+    "media": {
+      "type": "http",
+      "url": "https://public.mcp.multi-chat.com.ru/media/mcp"
+    },
+    "audio": {
+      "type": "http",
+      "url": "https://public.mcp.multi-chat.com.ru/audio/mcp"
+    },
+    "vision": {
+      "type": "http",
+      "url": "https://public.mcp.multi-chat.com.ru/vision/mcp"
+    },
+    "web-search": {
+      "type": "http",
+      "url": "https://public.mcp.multi-chat.com.ru/web-search/mcp"
+    },
+    "vk": {
+      "type": "http",
+      "url": "https://public.mcp.multi-chat.com.ru/vk/mcp"
+    },
+    "tg-hunter": {
+      "type": "http",
+      "url": "https://public.mcp.multi-chat.com.ru/tg-hunter/mcp"
+    }
+  }
+}

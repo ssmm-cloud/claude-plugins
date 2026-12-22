@@ -5,30 +5,24 @@
 | Плагин | Что делает |
 |---|---|
 | [`tg-hunter-channel`](plugins/tg-hunter-channel/README.md) | Канал: новые сообщения из личного Telegram (tg-hunter) приходят в сессию, плюс MCP `tg-hunter` |
-| [`multichat`](plugins/multichat/README.md) | Удалённые MCP мультичата по личному ключу: generation, media, audio, vision, web-search, vk, tg-hunter |
+| [`multichat`](plugins/multichat/README.md) | Удалённые MCP мультичата со входом через аккаунт мультичата: generation, media, audio, vision, web-search, vk, tg-hunter |
+
+Репозиторий публичный: https://gitlab.com/oki_sch/claude_plugins
 
 ## Подключить у себя
 
-Claude Code берёт git-доступ, который уже настроен на машине: SSH-ключ без пароля (или в ssh-agent) либо
-сохранённый логин для HTTPS. Пароль он не спросит — без доступа `add` упадёт.
+**Claude Code в терминале:**
 
 ```
-claude plugin marketplace add git@gitlab.com:SSMM_AI/vk-boss-core/claude-plugins.git
+claude plugin marketplace add https://gitlab.com/oki_sch/claude_plugins.git
+claude plugin install multichat@ssmm
 claude plugin install tg-hunter-channel@ssmm
 ```
 
-Обновить: `claude plugin marketplace update ssmm`.
+**Claude Desktop:** Customize → Plugins → Add marketplace → URL `https://gitlab.com/oki_sch/claude_plugins.git` → Sync, затем установить
+нужные плагины из списка.
 
-### Claude Desktop
-
-Окно «Add marketplace» в Desktop принимает только `owner/repo` с GitHub или `https://`-адрес и забирает
-репозиторий не вашим git, поэтому приватный GitLab ему недоступен. Для него есть публичное зеркало на GitHub:
-
-```
-Slowmoney/claude-plugins
-```
-
-Основной репозиторий — GitLab; зеркало обновляется пушем `git push github main`.
+Обновить: `claude plugin marketplace update ssmm` (в Desktop — Sync у маркетплейса).
 
 ## Раздать команде через проект
 
@@ -37,14 +31,14 @@ Slowmoney/claude-plugins
 ```json
 {
   "extraKnownMarketplaces": {
-    "ssmm": { "source": { "source": "git", "url": "git@gitlab.com:SSMM_AI/vk-boss-core/claude-plugins.git", "ref": "main" } }
+    "ssmm": { "source": { "source": "git", "url": "https://gitlab.com/oki_sch/claude_plugins.git", "ref": "main" } }
   },
-  "enabledPlugins": { "tg-hunter-channel@ssmm": true }
+  "enabledPlugins": { "multichat@ssmm": true, "tg-hunter-channel@ssmm": true }
 }
 ```
 
-Маркетплейс подключится, когда человек отметит папку доверенной. Сам плагин ставится отдельно:
-`claude plugin install tg-hunter-channel@ssmm --scope project`.
+Маркетплейс подключится, когда человек отметит папку доверенной. Сами плагины ставятся отдельно:
+`claude plugin install multichat@ssmm --scope project` (и так же для `tg-hunter-channel`).
 
 ## Каналы без флага разработчика
 
@@ -73,4 +67,9 @@ packages/<имя>/                   исходники и тесты (в пла
 `npm install`. Поэтому исходники и lock-файл живут в `packages/`, а собранный `dist/` коммитится в `plugins/`.
 
 Новый плагин: папка в `plugins/` с `.claude-plugin/plugin.json`, строка в `marketplace.json`, проверка
-`claude plugin validate .` и `claude plugin validate ./plugins/<имя>`.
+`claude plugin validate .` и `claude plugin validate ./plugins/<имя>`. Изменённому плагину поднимайте
+`version` в `plugin.json` — иначе у установивших он может не обновиться.
+
+Адреса в `plugin.json` пишутся напрямую: Desktop не подставляет `${user_config.…}` в адрес MCP-сервера.
+
+`main` защищена: изменения — через ветку и merge request.

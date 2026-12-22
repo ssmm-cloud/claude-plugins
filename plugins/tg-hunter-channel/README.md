@@ -36,7 +36,7 @@ Telegram ──MTProto──▶ tg-hunter (фильтр, поток SSE)
 ## Установка
 
 ```
-claude plugin marketplace add git@gitlab.com:SSMM_AI/vk-boss-core/claude-plugins.git
+claude plugin marketplace add https://gitlab.com/oki_sch/claude_plugins.git
 claude plugin install tg-hunter-channel@ssmm
 ```
 

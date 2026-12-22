@@ -20,11 +20,11 @@
 ## Установка
 
 ```
-claude plugin marketplace add git@gitlab.com:SSMM_AI/vk-boss-core/claude-plugins.git
+claude plugin marketplace add https://gitlab.com/oki_sch/claude_plugins.git
 claude plugin install multichat@ssmm
 ```
 
-В Claude Desktop маркетплейс добавляется по зеркалу `Slowmoney/claude-plugins`.
+В Claude Desktop: Customize → Plugins → Add marketplace → `https://gitlab.com/oki_sch/claude_plugins.git`.
 
 ## Вход
 

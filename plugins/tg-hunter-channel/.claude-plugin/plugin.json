@@ -1,0 +1,35 @@
+{
+  "name": "tg-hunter-channel",
+  "version": "0.1.1",
+  "description": "Уведомления из личного Telegram (tg-hunter) в сессию Claude Code",
+  "author": { "name": "ssmm" },
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Личный API-ключ",
+      "description": "Ключ мультичата для MCP",
+      "sensitive": true
+    },
+    "base_url": {
+      "type": "string",
+      "title": "Адрес files-mcp",
+      "description": "Адрес сервера MCP мультичата",
+      "default": "https://public.mcp.multi-chat.com.ru"
+    }
+  },
+  "mcpServers": {
+    "telegram": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/dist/server.js"],
+      "env": {
+        "TG_HUNTER_API_KEY": "${user_config.api_key}",
+        "TG_HUNTER_BASE_URL": "${user_config.base_url}"
+      }
+    },
+    "tg-hunter": {
+      "type": "http",
+      "url": "https://public.mcp.multi-chat.com.ru/tg-hunter/mcp"
+    }
+  },
+  "channels": [{ "server": "telegram", "displayName": "Telegram" }]
+}

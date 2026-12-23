@@ -10,7 +10,30 @@ interface Notice {
   params?: { content?: string; meta?: Record<string, string> };
 }
 
-async function connect(opts: { apiKey: string; replier?: Parameters<typeof buildServer>[0]['replier'] }) {
+interface FakeLog {
+  path: string;
+  lines: string[];
+  append(line: string): void;
+  lineCount(): number;
+  close(): void;
+}
+
+function fakeLog(): FakeLog {
+  const lines: string[] = [];
+  return {
+    path: 'C:\\data\\watch-7.log',
+    lines,
+    append: (l) => lines.push(l),
+    lineCount: () => lines.length,
+    close: () => undefined,
+  };
+}
+
+async function connect(opts: {
+  apiKey: string;
+  replier?: Parameters<typeof buildServer>[0]['replier'];
+  watchLog?: FakeLog;
+}) {
   const started: UpdatesClientOptions[] = [];
   let stopped = 0;
   const app = buildServer({
@@ -21,6 +44,7 @@ async function connect(opts: { apiKey: string; replier?: Parameters<typeof build
       return { stop: () => stopped++ };
     },
     replier: opts.replier,
+    watchLog: opts.watchLog,
   });
   const [clientT, serverT] = InMemoryTransport.createLinkedPair();
   const client = new Client({ name: 'test', version: '0' });
@@ -136,7 +160,7 @@ describe('server', () => {
     const tools = await t.client.listTools();
     assert.deepEqual(
       tools.tools.map((x) => x.name),
-      ['reply'],
+      ['reply', 'watch_command'],
     );
     const ok = await t.client.callTool({ name: 'reply', arguments: { chat_id: '5', text: 'hi', reply_to: 3 } });
     assert.equal(ok.isError, undefined);
@@ -171,5 +195,59 @@ describe('server', () => {
     const t = await connect({ apiKey: 'k' });
     t.app.stop();
     assert.equal(t.stoppedCount(), 1);
+  });
+
+  it('события пишутся в журнал слежения, ping и пустой catchup — нет', async () => {
+    const log = fakeLog();
+    const t = await connect({ apiKey: 'k', watchLog: log });
+    t.emit({ event: 'status', data: '{"state":"connected"}' });
+    t.emit({ event: 'ping', data: '{}' });
+    t.emit({ event: 'catchup', data: '{"chats":[]}' });
+    t.emit({ event: 'message', data: JSON.stringify(payload) });
+    await t.tick();
+    assert.deepEqual(log.lines, [
+      'TG status connected',
+      'TG message chat_id=5 chat="Иван" type=private from="Иван" message_id=42: привет',
+    ]);
+  });
+
+  it('статусы в журнале — только при смене', async () => {
+    const log = fakeLog();
+    const t = await connect({ apiKey: 'k', watchLog: log });
+    t.emit({ event: 'status', data: '{"state":"no_session"}' });
+    t.state('reconnecting');
+    t.emit({ event: 'status', data: '{"state":"no_session"}' });
+    t.state('unauthorized');
+    await t.tick();
+    assert.equal(log.lines.filter((l) => l.includes('no_session')).length, 1);
+    assert.match(log.lines.at(-1) ?? '', /^TG status unauthorized: /);
+  });
+
+  it('без api_key в журнал пишется no_api_key', async () => {
+    const log = fakeLog();
+    await connect({ apiKey: '', watchLog: log });
+    assert.equal(log.lines.length, 1);
+    assert.match(log.lines[0], /^TG status no_api_key: /);
+  });
+
+  it('watch_command: replay — с первой строки, иначе — только новые', async () => {
+    const log = fakeLog();
+    const t = await connect({ apiKey: 'k', watchLog: log });
+    t.emit({ event: 'message', data: JSON.stringify(payload) });
+    t.emit({ event: 'message', data: JSON.stringify({ ...payload, messageId: 43 }) });
+    await t.tick();
+    const text = async (args: Record<string, unknown>) => {
+      const r = await t.client.callTool({ name: 'watch_command', arguments: args });
+      assert.equal(r.isError, undefined);
+      return (r.content as { text: string }[])[0].text;
+    };
+    assert.match(await text({ replay: true }), /tail -n \+1 -F 'C:\/data\/watch-7\.log'/);
+    assert.match(await text({}), /tail -n \+3 -F 'C:\/data\/watch-7\.log'/);
+  });
+
+  it('watch_command без журнала → isError', async () => {
+    const t = await connect({ apiKey: 'k' });
+    const r = await t.client.callTool({ name: 'watch_command', arguments: {} });
+    assert.equal(r.isError, true);
   });
 });

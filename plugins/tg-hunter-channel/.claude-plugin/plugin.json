@@ -1,6 +1,6 @@
 {
   "name": "tg-hunter-channel",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "description": "Новые сообщения из личного Telegram прямо в сессию Claude Code: фильтр словами, ответ по просьбе, чтение и отправка через MCP tg-hunter",
   "author": { "name": "ssmm" },
   "icon": "./icon.png",

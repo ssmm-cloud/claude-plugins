@@ -49,6 +49,22 @@ claude --channels plugin:tg-hunter-channel@ssmm
 
 Без флага плагин работает как обычный: MCP `tg-hunter` доступен, уведомлений нет.
 
+#### Если каналы недоступны: `/tg-watch`
+
+Каналы работают только при входе через claude.ai или с ключом Anthropic Console. Если запросы к модели идут через
+OpenRouter или другой шлюз, Claude Code пишет «Channels are not currently available». Тогда запустите обычный `claude`
+(без флага) и наберите в сессии:
+
+```text
+/tg-watch
+```
+
+Claude начнёт следить за теми же событиями в фоне (инструмент Monitor) и сообщать о важном. Выключить — `/tg-watch stop`.
+
+- Слежение включается в каждой сессии заново; через 30 минут Claude перезапускает его сам.
+- Фильтр, сводка непрочитанного и ответ через `reply` — те же, что у канала.
+- На Windows нужен Git Bash: Monitor и `tail -F` работают через него.
+
 ### 3. Войдите в tg-hunter
 
 Удалённый MCP `tg-hunter` входит через аккаунт мультичата (OAuth): `/mcp` → **Authenticate** в терминале,
@@ -100,8 +116,13 @@ flowchart LR
     CC -- "HTTP: tg_messages, tg_send_message, tg_filter_* …" --> M["tg-hunter MCP<br/>/tg-hunter/mcp"]
 ```
 
-Плагин состоит из двух MCP-серверов: локального `telegram` (канал и `reply`) и удалённого `tg-hunter`,
-через который Claude читает и пишет в Telegram.
+Плагин состоит из двух MCP-серверов: локального `telegram` (канал, `reply` и `watch_command`) и удалённого
+`tg-hunter`, через который Claude читает и пишет в Telegram.
+
+Для `/tg-watch` сервер `telegram` дублирует каждое событие строкой в свой журнал
+(`${CLAUDE_PLUGIN_DATA}/watch-<pid>.log`; удаляется при выходе, обнуляется после 2 МБ). Инструмент
+`watch_command` отдаёт команду `tail -F` по этому файлу, а Monitor превращает каждую строку в уведомление.
+Ключ при этом остаётся только у сервера канала.
 
 ### События в сессии
 

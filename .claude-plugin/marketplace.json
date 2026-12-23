@@ -1,17 +1,17 @@
 {
   "name": "ssmm",
   "owner": { "name": "ssmm" },
-  "metadata": { "description": "Плагины ssmm для Claude Code" },
+  "metadata": { "description": "Плагины мультичата для Claude Code и Claude Desktop: генерация картинок, видео и звука, веб-поиск, VK и личный Telegram" },
   "plugins": [
     {
       "name": "tg-hunter-channel",
       "source": "./plugins/tg-hunter-channel",
-      "description": "Уведомления из личного Telegram (tg-hunter) в сессию Claude Code"
+      "description": "Новые сообщения из личного Telegram прямо в сессию Claude Code: фильтр словами, ответ по просьбе"
     },
     {
       "name": "multichat",
       "source": "./plugins/multichat",
-      "description": "MCP мультичата по личному API-ключу: картинки, видео, звук, vision, веб-поиск, VK, Telegram"
+      "description": "Семь MCP-серверов мультичата со входом через аккаунт: картинки, видео, звук, распознавание изображений, веб-поиск, VK, Telegram"
     }
   ]
 }

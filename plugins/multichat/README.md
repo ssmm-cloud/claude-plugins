@@ -1,48 +1,96 @@
+<img src="icon.png" width="96" alt="" align="right">
+
 # multichat
 
-Плагин маркетплейса `ssmm`: удалённые MCP-серверы мультичата в Claude Code. Вход — через аккаунт
-мультичата (OAuth, `sso.api-ssmm.ru`). Платные действия списываются с баланса того, кто вошёл.
+[![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-D97757)](#быстрый-старт)
+[![Claude Desktop](https://img.shields.io/badge/Claude_Desktop-supported-D97757)](#быстрый-старт)
+[![MCP](https://img.shields.io/badge/MCP-7_servers-555)](#что-умеет)
+[![Auth](https://img.shields.io/badge/auth-OAuth-4C7CF0)](#2-войдите-в-аккаунт-мультичата)
 
-| Сервер | Адрес | Что умеет |
+Семь удалённых MCP-серверов мультичата в одном плагине: Claude рисует, делает видео и звук, понимает картинки,
+ищет в интернете и работает с вашими VK и Telegram. Вход — через аккаунт мультичата, без ключей в конфиге.
+
+## Быстрый старт
+
+### 1. Установите плагин
+
+**Claude Code в терминале:**
+
+```bash
+claude plugin marketplace add https://gitlab.com/oki_sch/claude_plugins.git
+claude plugin install multichat@ssmm
+```
+
+**Claude Desktop:** Customize → Plugins → Add marketplace → `https://gitlab.com/oki_sch/claude_plugins.git`
+→ Sync, затем установите `multichat`.
+
+### 2. Войдите в аккаунт мультичата
+
+- **Claude Desktop:** у каждого сервера «+» → **Continue** → вход в аккаунт мультичата.
+- **Терминал:** `/mcp` → выбрать сервер → **Authenticate**.
+
+Вход — OAuth через `sso.api-ssmm.ru`. Каждый сервер авторизуется отдельно: войдите в те, которыми будете пользоваться.
+
+### 3. Попросите Claude
+
+Дальше — обычными словами, Claude сам выберет инструмент.
+
+> **Оплата.** Платные действия списываются с баланса мультичата того аккаунта, под которым выполнен вход.
+
+## Что умеет
+
+| Сервер | Возможности | Пример просьбы |
 |---|---|---|
-| `generation` | `/generation/mcp` | картинки |
-| `media` | `/media/mcp` | видео |
-| `audio` | `/audio/mcp` | озвучка, песни, звуковые эффекты |
-| `vision` | `/vision/mcp` | распознавание изображений |
-| `web-search` | `/web-search/mcp` | веб-поиск |
-| `vk` | `/vk/mcp` | VK от имени вашего аккаунта |
-| `tg-hunter` | `/tg-hunter/mcp` | личный Telegram через tg-hunter |
+| `generation` | генерация картинок | «Нарисуй обложку для поста про осенний фестиваль» |
+| `media` | генерация видео | «Сделай короткое видео: волны накатывают на берег на закате» |
+| `audio` | озвучка текста, песни, звуковые эффекты, звук под готовый ролик | «Озвучь этот абзац», «Сочини джингл для подкаста», «Добавь звук к этому ролику» |
+| `vision` | распознавание изображений | «Что написано на этом скриншоте?» |
+| `web-search` | веб-поиск | «Найди свежие новости по теме и дай ссылки» |
+| `vk` | VK от имени вашего аккаунта | «Покажи последние посты со стены сообщества и комментарии к ним» |
+| `tg-hunter` | личный Telegram через tg-hunter: чтение и отправка | «Что мне писали в рабочем чате за сегодня?» |
+
+Хотите, чтобы новые сообщения из Telegram сами приходили в сессию, — добавьте плагин
+[tg-hunter-channel](../tg-hunter-channel/README.md).
+
+---
+
+## Детали
+
+### Адреса серверов
+
+Все серверы живут на `https://public.mcp.multi-chat.com.ru`:
+
+| Сервер | Путь |
+|---|---|
+| `generation` | `/generation/mcp` |
+| `media` | `/media/mcp` |
+| `audio` | `/audio/mcp` |
+| `vision` | `/vision/mcp` |
+| `web-search` | `/web-search/mcp` |
+| `vk` | `/vk/mcp` |
+| `tg-hunter` | `/tg-hunter/mcp` |
+
+Адреса в плагине записаны напрямую, без переменных: Desktop не подставляет `${user_config.…}` в адрес
+коннектора. Нужен другой адрес сервера — правьте `plugin.json` в своей копии.
+
+### Почему здесь не все серверы мультичата
 
 В плагин вошли только серверы, которые сами проверяют, кто пришёл. Остальные серверы files-mcp (`files`, `memory`,
 `presentations` и другие) узнают пользователя по заголовку, который ставит бэкенд мультичата; из Claude Code
 они не поймут, чьи это данные, поэтому их здесь нет.
 
-## Установка
+### Личный API-ключ вместо входа
 
-```
-claude plugin marketplace add https://gitlab.com/oki_sch/claude_plugins.git
-claude plugin install multichat@ssmm
-```
+Если OAuth не подходит, подключите нужный сервер вручную с личным API-ключом мультичата:
 
-В Claude Desktop: Customize → Plugins → Add marketplace → `https://gitlab.com/oki_sch/claude_plugins.git`.
-
-## Вход
-
-- **Claude Desktop:** после установки у каждого сервера «+» → Continue → вход в аккаунт мультичата.
-- **Claude Code в терминале:** `/mcp` → выбрать сервер → Authenticate.
-
-Адреса в плагине записаны напрямую, без переменных: Desktop не подставляет `${user_config.…}` в адрес
-коннектора. Другой адрес сервера — правьте `plugin.json` в своей копии.
-
-## Вместо входа — личный API-ключ
-
-Если OAuth не подходит, подключите сервер вручную с ключом:
-
-```
+```bash
 claude mcp add --transport http multichat-vk https://public.mcp.multi-chat.com.ru/vk/mcp --header "Authorization: Bearer <ключ>"
 ```
 
-## Вместе с другими плагинами
+Для других серверов замените имя и путь из таблицы выше.
 
-- `tg-hunter-channel` тоже подключает `tg-hunter`. Если стоят оба, инструменты Telegram будут в двух экземплярах.
+### Если инструменты задвоились
+
+- `tg-hunter-channel` тоже подключает `tg-hunter`. Если стоят оба плагина, инструменты Telegram будут
+  в двух экземплярах.
 - Если эти же серверы подключены коннекторами claude.ai, инструменты тоже задвоятся — отключите лишнее.

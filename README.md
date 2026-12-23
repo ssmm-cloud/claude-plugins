@@ -21,7 +21,7 @@
 ### Claude Code в терминале
 
 ```bash
-claude plugin marketplace add https://gitlab.com/oki_sch/claude_plugins.git
+claude plugin marketplace add ssmm-cloud/claude-plugins
 claude plugin install multichat@ssmm
 claude plugin install tg-hunter-channel@ssmm
 ```
@@ -31,7 +31,7 @@ claude plugin install tg-hunter-channel@ssmm
 ### Claude Desktop
 
 1. **Customize → Plugins → Add marketplace**.
-2. URL: `https://gitlab.com/oki_sch/claude_plugins.git` → **Sync**.
+2. URL: `ssmm-cloud/claude-plugins` → **Sync**.
 3. Установите нужные плагины из списка.
 
 ### Вход
@@ -77,7 +77,7 @@ claude plugin marketplace update ssmm
 ```json
 {
   "extraKnownMarketplaces": {
-    "ssmm": { "source": { "source": "git", "url": "https://gitlab.com/oki_sch/claude_plugins.git", "ref": "main" } }
+    "ssmm": { "source": { "source": "github", "repo": "ssmm-cloud/claude-plugins" } }
   },
   "enabledPlugins": { "multichat@ssmm": true, "tg-hunter-channel@ssmm": true }
 }
@@ -130,4 +130,6 @@ claude --channels plugin:tg-hunter-channel@ssmm
 - **Проверка:** `claude plugin validate .` и `claude plugin validate ./plugins/<имя>`.
 - **Версия:** изменённому плагину поднимайте `version` в `plugin.json` — иначе у установивших он может
   не обновиться.
-- **Ветка `main` защищена:** пушат в неё мейнтейнеры, остальные присылают merge request.
+- **Где править:** изменения пушатся в GitLab — [gitlab.com/oki_sch/claude-plugins](https://gitlab.com/oki_sch/claude-plugins). Публичный
+  [ssmm-cloud/claude-plugins](https://github.com/ssmm-cloud/claude-plugins) на GitHub — его зеркало: обновляется сам после каждого пуша, напрямую в него не коммитить.
+- **Ветка `main` защищена:** пушат в неё мейнтейнеры, остальные присылают merge request в GitLab.

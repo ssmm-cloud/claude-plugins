@@ -1,11 +1,11 @@
 {
   "name": "tg-hunter-channel",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Новые сообщения из личного Telegram прямо в сессию Claude Code: фильтр словами, ответ по просьбе, чтение и отправка через MCP tg-hunter",
   "author": { "name": "ssmm" },
   "icon": "./icon.png",
-  "homepage": "https://gitlab.com/oki_sch/claude_plugins/-/tree/main/plugins/tg-hunter-channel",
-  "repository": "https://gitlab.com/oki_sch/claude_plugins",
+  "homepage": "https://github.com/ssmm-cloud/claude-plugins/tree/main/plugins/tg-hunter-channel",
+  "repository": "https://github.com/ssmm-cloud/claude-plugins",
   "keywords": ["telegram", "channel", "notifications", "mcp", "tg-hunter"],
   "userConfig": {
     "api_key": {

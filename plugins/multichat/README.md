@@ -17,11 +17,11 @@
 **Claude Code в терминале:**
 
 ```bash
-claude plugin marketplace add https://gitlab.com/oki_sch/claude_plugins.git
+claude plugin marketplace add ssmm-cloud/claude-plugins
 claude plugin install multichat@ssmm
 ```
 
-**Claude Desktop:** Customize → Plugins → Add marketplace → `https://gitlab.com/oki_sch/claude_plugins.git`
+**Claude Desktop:** Customize → Plugins → Add marketplace → `ssmm-cloud/claude-plugins`
 → Sync, затем установите `multichat`.
 
 ### 2. Войдите в аккаунт мультичата

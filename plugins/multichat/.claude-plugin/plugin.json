@@ -1,13 +1,13 @@
 {
   "name": "multichat",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Семь MCP-серверов мультичата в Claude: картинки, видео, озвучка и музыка, распознавание изображений, веб-поиск, VK и личный Telegram. Вход через аккаунт мультичата",
   "author": {
     "name": "ssmm"
   },
   "icon": "./icon.png",
-  "homepage": "https://gitlab.com/oki_sch/claude_plugins/-/tree/main/plugins/multichat",
-  "repository": "https://gitlab.com/oki_sch/claude_plugins",
+  "homepage": "https://github.com/ssmm-cloud/claude-plugins/tree/main/plugins/multichat",
+  "repository": "https://github.com/ssmm-cloud/claude-plugins",
   "keywords": ["mcp", "multichat", "image-generation", "video", "tts", "music", "vision", "web-search", "vk", "telegram"],
   "mcpServers": {
     "generation": {

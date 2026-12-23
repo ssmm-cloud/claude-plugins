@@ -23,7 +23,7 @@ Claude коротко скажет о важном, ответит собесе�
 ### 1. Установите плагин
 
 ```bash
-claude plugin marketplace add https://gitlab.com/oki_sch/claude_plugins.git
+claude plugin marketplace add ssmm-cloud/claude-plugins
 claude plugin install tg-hunter-channel@ssmm
 ```
 

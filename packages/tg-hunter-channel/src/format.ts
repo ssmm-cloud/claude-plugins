@@ -1,5 +1,8 @@
 import type { ConnState } from './sse.ts';
 
+/** Страница tg-boss: вход аккаунтом, затем вход в Telegram по QR-коду (та же, что даёт files-mcp). */
+export const CONNECT_URL = 'https://new.telegram-boss.ru/connect/telegram';
+
 /** Событие `message` потока tg-hunter (`UpdateMessagePayload` в tg-hunter). */
 export interface UpdateMessagePayload {
   chatId: string;
@@ -80,8 +83,10 @@ export function formatState(s: ConnState | 'no_session', _detail?: string): Chan
     case 'no_session':
       return status(
         s,
-        'Telegram не авторизован в tg-hunter — уведомлений не будет. Войди в Telegram-аккаунт в tg-hunter; ' +
-          'канал переподключится сам.',
+        'Telegram не авторизован в tg-hunter — уведомлений не будет. Расскажи пользователю, как подключить: ' +
+          `1) открыть ${CONNECT_URL} ; 2) войти тем же аккаунтом, что подключён к ассистенту; ` +
+          '3) в Telegram на телефоне: Настройки → Устройства → Подключить устройство — и отсканировать QR-код со страницы ' +
+          '(или войти по номеру). Канал переподключится сам.',
       );
     default:
       return null;

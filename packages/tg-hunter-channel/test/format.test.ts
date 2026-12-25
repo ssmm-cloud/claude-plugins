@@ -132,6 +132,13 @@ describe('formatState', () => {
     assert.equal(formatState('no_session')?.meta.kind, 'status');
   });
 
+  it('no_session объясняет, как подключить: ссылка на страницу и QR-код', () => {
+    const text = formatState('no_session')?.content ?? '';
+    assert.match(text, /https:\/\/new\.telegram-boss\.ru\/connect\/telegram/);
+    assert.match(text, /QR/);
+    assert.match(text, /Подключить устройство/);
+  });
+
   it('нет api_key → подсказка про настройки плагина', () => {
     assert.match(formatMissingKey().content, /api_key/);
   });

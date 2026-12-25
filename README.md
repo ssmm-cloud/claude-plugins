@@ -44,6 +44,9 @@ claude plugin install tg-hunter-channel@ssmm
 Каналу `tg-hunter-channel` дополнительно нужен личный API-ключ мультичата — подробности
 в [его README](plugins/tg-hunter-channel/README.md).
 
+Подробно — все способы подключения (плагин, вручную по одному серверу, коннектор claude.ai), отдельный профиль
+и частые проблемы: [docs/connect-mcp.md](docs/connect-mcp.md).
+
 ### Обновление
 
 ```bash
